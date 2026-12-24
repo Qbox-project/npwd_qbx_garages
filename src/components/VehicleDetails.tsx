@@ -121,7 +121,7 @@ const VehicleDetails = ({ veh }: { veh: GarageItem }) => {
       <Button
         color='info'
         variant='outlined'
-        disabled={veh.state !== 'out'}
+        disabled={veh.state !== 'out' && veh.state !== 'garaged'}
         onClick={() => handleTrackVehicle(veh.plate)}
         startIcon={<MyLocationIcon />}
       >

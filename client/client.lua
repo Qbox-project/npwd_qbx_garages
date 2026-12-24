@@ -1,4 +1,12 @@
+local parkedCoords = {}
+
 local function findVehFromPlateAndLocate(plate)
+	local garageCoords = parkedCoords[plate]
+	if garageCoords then
+		SetNewWaypoint(garageCoords.x, garageCoords.y)
+		return true
+	end
+
 	local gameVehicles = GetGamePool('CVehicle')
 	for i = 1, #gameVehicles do
 		local vehicle = gameVehicles[i]
@@ -14,7 +22,12 @@ end
 
 RegisterNUICallback("npwd:qbx_garage:getVehicles", function(_, cb)
 	local vehicles = lib.callback.await('npwd_qbx_garages:server:getPlayerVehicles', false)
+	table.wipe(parkedCoords)
 	for _, v in pairs(vehicles) do
+		if v.state == 'garaged' then
+			parkedCoords[v.plate] = v.garageCoords
+		end
+
 		local type = GetVehicleClassFromName(v.model)
 		if type == 15 or type == 16 then
 			v.type = "aircraft"

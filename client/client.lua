@@ -44,13 +44,7 @@ RegisterNUICallback("npwd:qbx_garage:getVehicles", function(_, cb)
 end)
 
 RegisterNUICallback("npwd:qbx_garage:requestWaypoint", function(data, cb)
-    exports.npwd:createNotification({
-        notisId = 'npwd:qbx_garage:requestWaypoint',
-        appId = 'npwd_qbx_garages',
-        content = findVehFromPlateAndLocate(data.plate) and locale('notification.marked') or locale('notification.cannot_locate'),
-        keepOpen = false,
-        duration = 5000,
-        path = '/npwd_qbx_garages',
-    })
+	local found = findVehFromPlateAndLocate(data.plate)
+	exports.qbx_core:Notify(locale(found and 'notification.marked' or 'notification.cannot_locate'), found and 'success' or 'error', 5000)
 	cb({})
 end)

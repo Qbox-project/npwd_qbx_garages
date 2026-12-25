@@ -44,11 +44,11 @@ devDependencies:
     specifier: ^11.14.1
     version: 11.14.1(@emotion/react@11.14.0)(@types/react@18.3.31)(react@18.3.1)
   '@mui/icons-material':
-    specifier: ^5.18.0
-    version: 5.18.0(@mui/material@5.18.0)(@types/react@18.3.31)(react@18.3.1)
+    specifier: 5.15.5
+    version: 5.15.5(@mui/material@5.15.5)(@types/react@18.3.31)(react@18.3.1)
   '@mui/material':
-    specifier: ^5.18.0
-    version: 5.18.0(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@types/react@18.3.31)(react-dom@18.3.1)(react@18.3.1)
+    specifier: 5.15.5
+    version: 5.15.5(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@types/react@18.3.31)(react-dom@18.3.1)(react@18.3.1)
   '@npwd/types':
     specifier: 1.6.1
     version: 1.6.1
@@ -852,6 +852,46 @@ packages:
     engines: { node: ^12.22.0 || ^14.17.0 || >=16.0.0 }
     dev: true
 
+  /@floating-ui/core@1.8.1:
+    resolution:
+      {
+        integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==,
+      }
+    dependencies:
+      '@floating-ui/utils': 0.2.13
+    dev: true
+
+  /@floating-ui/dom@1.8.1:
+    resolution:
+      {
+        integrity: sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==,
+      }
+    dependencies:
+      '@floating-ui/core': 1.8.1
+      '@floating-ui/utils': 0.2.13
+    dev: true
+
+  /@floating-ui/react-dom@2.1.10(react-dom@18.3.1)(react@18.3.1):
+    resolution:
+      {
+        integrity: sha512-rbjyfi7cBNlrZQ1lV1v1WDz3U8C9licdR8uN0f2c3k3Oe7ows+ZEX8wXeMAeJDPaum007laTEP2P3KesMNOd3Q==,
+      }
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
+    dependencies:
+      '@floating-ui/dom': 1.8.1
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+    dev: true
+
+  /@floating-ui/utils@0.2.13:
+    resolution:
+      {
+        integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==,
+      }
+    dev: true
+
   /@humanwhocodes/config-array@0.13.0:
     resolution:
       {
@@ -928,6 +968,33 @@ packages:
       '@jridgewell/sourcemap-codec': 1.5.5
     dev: true
 
+  /@mui/base@5.0.0-beta.32(@types/react@18.3.31)(react-dom@18.3.1)(react@18.3.1):
+    resolution:
+      {
+        integrity: sha512-4VptvYeLUYMJhZapWBkD50GmKfOc0XT381KJcTK3ncZYIl8MdBhpR6l8jOyeP5cixUPBJhstjrnmQEAHjCLriw==,
+      }
+    engines: { node: '>=12.0.0' }
+    deprecated: This package has been replaced by @base-ui/react
+    peerDependencies:
+      '@types/react': ^17.0.0 || ^18.0.0
+      react: ^17.0.0 || ^18.0.0
+      react-dom: ^17.0.0 || ^18.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+    dependencies:
+      '@babel/runtime': 7.29.7
+      '@floating-ui/react-dom': 2.1.10(react-dom@18.3.1)(react@18.3.1)
+      '@mui/types': 7.2.24(@types/react@18.3.31)
+      '@mui/utils': 5.17.1(@types/react@18.3.31)(react@18.3.1)
+      '@popperjs/core': 2.11.8
+      '@types/react': 18.3.31
+      clsx: 2.1.1
+      prop-types: 15.8.1
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+    dev: true
+
   /@mui/core-downloads-tracker@5.18.0:
     resolution:
       {
@@ -935,38 +1002,38 @@ packages:
       }
     dev: true
 
-  /@mui/icons-material@5.18.0(@mui/material@5.18.0)(@types/react@18.3.31)(react@18.3.1):
+  /@mui/icons-material@5.15.5(@mui/material@5.15.5)(@types/react@18.3.31)(react@18.3.1):
     resolution:
       {
-        integrity: sha512-1s0vEZj5XFXDMmz3Arl/R7IncFqJ+WQ95LDp1roHWGDE2oCO3IS4/hmiOv1/8SD9r6B7tv9GLiqVZYHo+6PkTg==,
+        integrity: sha512-qiql0fd1JY7TZ1wm1RldvU7sL8QUatE9OC12i/qm5rnm/caTFyAfOyTIR7qqxorsJvoZGyrzwoMkal6Ij9kM0A==,
       }
     engines: { node: '>=12.0.0' }
     peerDependencies:
       '@mui/material': ^5.0.0
-      '@types/react': ^17.0.0 || ^18.0.0 || ^19.0.0
-      react: ^17.0.0 || ^18.0.0 || ^19.0.0
+      '@types/react': ^17.0.0 || ^18.0.0
+      react: ^17.0.0 || ^18.0.0
     peerDependenciesMeta:
       '@types/react':
         optional: true
     dependencies:
       '@babel/runtime': 7.29.7
-      '@mui/material': 5.18.0(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@types/react@18.3.31)(react-dom@18.3.1)(react@18.3.1)
+      '@mui/material': 5.15.5(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@types/react@18.3.31)(react-dom@18.3.1)(react@18.3.1)
       '@types/react': 18.3.31
       react: 18.3.1
     dev: true
 
-  /@mui/material@5.18.0(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@types/react@18.3.31)(react-dom@18.3.1)(react@18.3.1):
+  /@mui/material@5.15.5(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@types/react@18.3.31)(react-dom@18.3.1)(react@18.3.1):
     resolution:
       {
-        integrity: sha512-bbH/HaJZpFtXGvWg3TsBWG4eyt3gah3E7nCNU8GLyRjVoWcA91Vm/T+sjHfUcwgJSw9iLtucfHBoq+qW/T30aA==,
+        integrity: sha512-2KfA39f/UWeQl0O22UJs3x1nG3chYlyu9wnux5vTnxUTLzkgYIzQIHaH+ZOGpv5JiZBMKktAPNfhqyhSaQ49qQ==,
       }
     engines: { node: '>=12.0.0' }
     peerDependencies:
       '@emotion/react': ^11.5.0
       '@emotion/styled': ^11.3.0
-      '@types/react': ^17.0.0 || ^18.0.0 || ^19.0.0
-      react: ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
+      '@types/react': ^17.0.0 || ^18.0.0
+      react: ^17.0.0 || ^18.0.0
+      react-dom: ^17.0.0 || ^18.0.0
     peerDependenciesMeta:
       '@emotion/react':
         optional: true
@@ -978,11 +1045,11 @@ packages:
       '@babel/runtime': 7.29.7
       '@emotion/react': 11.14.0(@types/react@18.3.31)(react@18.3.1)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0)(@types/react@18.3.31)(react@18.3.1)
+      '@mui/base': 5.0.0-beta.32(@types/react@18.3.31)(react-dom@18.3.1)(react@18.3.1)
       '@mui/core-downloads-tracker': 5.18.0
       '@mui/system': 5.18.0(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@types/react@18.3.31)(react@18.3.1)
       '@mui/types': 7.2.24(@types/react@18.3.31)
       '@mui/utils': 5.17.1(@types/react@18.3.31)(react@18.3.1)
-      '@popperjs/core': 2.11.8
       '@types/react': 18.3.31
       '@types/react-transition-group': 4.4.12(@types/react@18.3.31)
       clsx: 2.1.1
@@ -990,7 +1057,7 @@ packages:
       prop-types: 15.8.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
-      react-is: 19.2.7
+      react-is: 18.3.1
       react-transition-group: 4.4.5(react-dom@18.3.1)(react@18.3.1)
     dev: true
 
@@ -3054,6 +3121,13 @@ packages:
       {
         integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==,
       }
+
+  /react-is@18.3.1:
+    resolution:
+      {
+        integrity: sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==,
+      }
+    dev: true
 
   /react-is@19.2.7:
     resolution:

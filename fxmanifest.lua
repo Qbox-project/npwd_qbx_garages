@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 
 description 'Qbox Garages app for NPWD'
-version '1.1.0'
+version '1.2.0'
 repository 'https://github.com/Qbox-Project/npwd_qbx_garages'
 
 ox_lib 'locale'
